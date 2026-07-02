@@ -1,0 +1,3 @@
+Torii Kado v2.2.3.0
+Local-first manga OCR, translation, correction and export workstation for Windows 10/11 x64.
+This release suppresses flashing terminal windows during OCR, selected-area translation and backend helper work.

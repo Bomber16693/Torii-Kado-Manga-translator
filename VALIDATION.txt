@@ -1,0 +1,25 @@
+Torii Kado v2.2.3.0 validation
+
+PASS: 58 pytest checks covering import, raw rendering, translation lifecycle, editor behaviour, OCR/image-processing settings, processing presets, backend configuration, responsive layouts, selected/all retranslation, project glossary context, manual FIX rendering and legacy project loading.
+PASS: deterministic manga-page regression suite repaired 6 target regions with 0 skipped groups, 0 overflow, 0 overlap and a 26 px minimum rendered font size.
+PASS: full synthetic page-layout stress scan covered 15 pages, 6 phrase variants and 372 text-fit cases with 0 overflow and a 12 px minimum rendered font size.
+PASS: Balanced, Japanese manga accuracy, Difficult scan and Fast / low memory presets map to validated detector, OCR, orientation, restoration, inpainting and memory settings; independent edits change the profile to Custom.
+PASS: backend configuration carries detector selection and thresholds, OCR engine/merge/filter settings, rotation/inversion/gamma controls, simple reading-order fallback, upscaler/ratio/reversion, inpainting model/precision/mask controls, renderer and optional colourisation.
+PASS: invalid or legacy OCR/image settings are normalised to safe supported values and bounded numeric ranges.
+PASS: expandable CHECK PAGE results expose exact findings, actionable suggestions, source OCR/current English context, region coordinates and click-to-focus page highlighting.
+PASS: selected-area OCR recognises user-drawn untranslated lettering without saved page metadata, composites a clean background only inside the chosen rectangle, and falls back to whole-crop Manga OCR plus conservative local cleanup when detector metadata is absent.
+PASS: Windows worker processes use python.exe with CREATE_NO_WINDOW and hidden startup information; the backend runner applies the same policy to nested OCR, CUDA, PyTorch and image-processing subprocesses so terminal windows do not flash during processing.
+PASS: AI translate-and-create now chains selected-area OCR, natural localisation, inpainting, editable box creation, undo and autosave instead of rejecting regions missed by the original page detector.
+PASS: raw backend PNG pages remain byte-for-byte output with no automatic FIX, normalisation, box reconstruction or second lettering pass.
+PASS: page-indexed story memory retains up to 96 translated pages and supplies only preceding pages to each request; source/English pairs preserve established names, pronouns and terminology.
+PASS: selected-page retranslation cannot consume dialogue from later pages and updates following context with the new wording.
+PASS: default and migrated guidance requires natural English sentence restructuring rather than Japanese word order.
+PASS: FIX PAGE preserves configured/backend font family, sampled fill/outline colours, text rotation, emoji/symbol fallbacks and nearby decorative artwork.
+PASS: FIX PAGE unboxed-sign rendering accepts sampled custom fill and stroke colours; a latent colour-argument error discovered by the regression run was corrected and retested.
+PASS: prior automatic renders, corrected renders and editable text-box metadata are archived before explicit retranslation.
+PASS: standalone core, editor, export, page review, irregular-boundary, connected-caption, raw-preservation, lifecycle, story-memory and backend-repair scripts passed.
+PASS: backend patch Go tests passed; Windows amd64 launcher, uninstaller, compatibility helper and installer sources cross-compiled successfully.
+
+DESELECTED: one pre-existing Qt dock-geometry shutdown test hangs only under the Linux offscreen Qt platform. The other responsive-layout and workspace tests passed.
+
+LIMITATION: this Linux build environment has no live Ollama installation, downloaded language models, Windows CUDA runtime or NVIDIA GPU. Real wording quality and GPU/model performance must be verified on the user's Windows computer; prompt construction, continuity selection, configuration generation, model-call handling and failure paths are covered with deterministic test backends.

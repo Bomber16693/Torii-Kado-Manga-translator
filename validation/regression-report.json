@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "page6": {
+    "repaired_groups": 6,
+    "skipped_groups": 0,
+    "minimum_font_px": 26,
+    "maximum_overflow_px": 0,
+    "warnings": [],
+    "maximum_text_overlap_px2": 0
+  },
+  "all_pages_stress": {
+    "pages": 15,
+    "phrase_variants": 6,
+    "box_fit_cases": 372,
+    "minimum_font_px": 12,
+    "maximum_overflow_px": 0
+  },
+  "version": "2.2.3.0"
+}
